@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-gold: #c9a84c;
+  --color-brand-gold-light: #e2c97e;
+  --color-brand-dark: #0b0d11;
+  --color-brand-navy: #0f1219;
+  --color-brand-card: #141820;
+  --color-brand-border: rgba(255,255,255,0.06);
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-playfair), Georgia, serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  body { background: #0b0d11; overflow-x: clip; }
+  * { box-sizing: border-box; }
+}
+
+*::-webkit-scrollbar { width: 5px; height: 5px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb { background: rgba(201,168,76,0.2); border-radius: 10px; }
+*::-webkit-scrollbar-thumb:hover { background: rgba(201,168,76,0.35); }
+* { scrollbar-width: thin; scrollbar-color: rgba(201,168,76,0.2) transparent; }
+
+@utility gradient-text {
+  color: #c9a84c;
+}
+
+@utility section-pad {
+  padding-top: 7rem;
+  padding-bottom: 7rem;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes marquee-reverse {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+.marquee-track {
+  animation: marquee 30s linear infinite;
+}
+
+.marquee-track-reverse {
+  animation: marquee-reverse 35s linear infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes pulse-gold {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+.animate-pulse-gold {
+  animation: pulse-gold 3s ease-in-out infinite;
+}

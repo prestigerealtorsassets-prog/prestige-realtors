@@ -1,0 +1,5 @@
+ALTER TABLE users
+  ADD COLUMN IF NOT EXISTS username text DEFAULT '',
+  ADD COLUMN IF NOT EXISTS phone text DEFAULT '',
+  ADD COLUMN IF NOT EXISTS country text DEFAULT '',
+  ADD COLUMN IF NOT EXISTS account_type text NOT NULL DEFAULT 'personal';
